@@ -1,0 +1,183 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}LaundryHub{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f4f6f9;
+        }
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            position: fixed;
+            background: #111827;
+            color: white;
+            padding-top: 20px;
+        }
+
+        .sidebar .brand {
+            text-align: center;
+            font-weight: 600;
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 12px 20px;
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover {
+            background: #1f2937;
+            padding-left: 25px;
+            color: white;
+        }
+
+        .main {
+            margin-left: 250px;
+            padding: 25px;
+        }
+
+        .card-modern {
+            border-radius: 18px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+
+        .card-modern:hover {
+            transform: translateY(-6px);
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .profile-dropdown img {
+            width: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {opacity:0; transform: translateY(10px);}
+            to {opacity:1; transform: translateY(0);}
+
+
+
+        
+        }
+
+        .card-modern {
+        border-radius: 18px;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+        transition: all 0.3s ease;
+        }
+        .card-modern:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+{% if user.is_authenticated %}
+
+<div class="sidebar">
+
+    <div class="brand">LaundryHub</div>
+
+    {% if user.is_superuser %}
+
+        <a href="{% url 'admin_dashboard' %}"><i class="fa fa-chart-line"></i> Dashboard</a>
+        <a href="{% url 'admin_users' %}"><i class="fa fa-users"></i> Manage Users</a>
+        <a href="{% url 'admin_bookings' %}"><i class="fa fa-calendar"></i> Bookings</a>
+        <a href="{% url 'admin_booking_history' %}">
+            <i class="fa fa-history"></i> Booking History
+        </a>
+        <a href="{% url 'admin_ratings' %}"><i class="fa fa-star"></i> Ratings</a>
+
+    {% else %}
+
+        <a href="{% url 'dashboard' %}"><i class="fa fa-home"></i> Dashboard</a>
+        <a href="{% url 'bookings' %}"><i class="fa fa-plus-circle"></i> Bookings</a>
+        <a href="{% url 'booking_history' %}"><i class="fa fa-history"></i> Booking History</a>
+        <a href="{% url 'profile' %}"><i class="fa fa-user"></i> My Profile</a>
+        <a href="{% url 'rate_service' %}">
+            <i class="fa fa-star"></i> Rate Service
+        </a>
+
+    {% endif %}
+
+</div>
+
+<div class="main fade-in">
+
+    <div class="topbar mb-4">
+        <h4>Welcome, {{ user.username }}</h4>
+
+        <div class="dropdown">
+            <button class="btn btn-light dropdown-toggle" data-bs-toggle="dropdown">
+                <i class="fa fa-user-circle"></i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end">
+                <li><a class="dropdown-item" href="{% url 'profile' %}">Profile</a></li>
+                <li><hr></li>
+                <li>
+                    <button class="dropdown-item text-danger" data-bs-toggle="modal" data-bs-target="#logoutModal">
+                        Logout
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    {% block content %}{% endblock %}
+</div>
+
+{% endif %}
+
+<!-- Logout Modal -->
+<div class="modal fade" id="logoutModal">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5>Confirm Logout</h5>
+      </div>
+      <div class="modal-body">
+        Are you sure you want to logout?
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">No</button>
+        <a href="{% url 'logout' %}" class="btn btn-danger">Yes</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

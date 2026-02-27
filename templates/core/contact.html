@@ -1,0 +1,228 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact Us - LaundryHub</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f4f7fb;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            backdrop-filter: blur(10px);
+            background: rgba(0, 0, 0, 0.75) !important;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+        }
+
+        /* ===== HEADER SECTION ===== */
+        .contact-hero {
+            padding: 100px 0 60px 0;
+            text-align: center;
+            background: linear-gradient(135deg, #0d6efd, #198754);
+            color: white;
+        }
+
+        .contact-hero h1 {
+            font-weight: 700;
+        }
+
+        /* ===== CONTACT SECTION ===== */
+        .contact-section {
+            padding: 80px 0;
+        }
+
+        .map-container {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            height: 100%;
+            min-height: 450px;
+        }
+
+        .contact-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+            transition: 0.3s ease;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .form-control {
+            border-radius: 12px;
+            padding: 12px;
+        }
+
+        .btn-modern {
+            border-radius: 50px;
+            padding: 12px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-modern:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .alert-success {
+            border-radius: 12px;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: #111;
+            padding: 60px 0 30px 0;
+        }
+
+        footer a {
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        footer a:hover {
+            color: #0d6efd !important;
+        }
+
+        /* Animation */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: 0.8s ease-in-out;
+        }
+
+        .fade-up.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+        <a class="navbar-brand" href="{% url 'landing' %}">LaundryHub</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="{% url 'landing' %}">Home</a></li>
+                <li class="nav-item"><a class="nav-link active" href="{% url 'contact' %}">Contact</a></li>
+                <li class="nav-item"><a class="nav-link btn btn-outline-light btn-sm ms-2 px-3" href="{% url 'login' %}">Login</a></li>
+                <li class="nav-item"><a class="nav-link btn btn-success btn-sm ms-2 px-3" href="{% url 'signup' %}">Sign Up</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- ===== HERO HEADER ===== -->
+<section class="contact-hero">
+    <div class="container">
+        <h1>Get in Touch</h1>
+        <p class="mt-3">Have questions? We'd love to hear from you.</p>
+    </div>
+</section>
+
+<!-- ===== CONTACT CONTENT ===== -->
+<section class="contact-section">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+
+            <!-- MAP -->
+            <div class="col-lg-6 fade-up">
+                <div class="map-container">
+                    <iframe 
+                        src=""
+                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+
+            <!-- FORM -->
+            <div class="col-lg-6 fade-up">
+                <div class="contact-card">
+                    <form method="POST" action="{% url 'contact' %}">
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+                            <input type="text" class="form-control" name="name" placeholder="Full Name" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <input type="email" class="form-control" name="email" placeholder="Email Address" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <input type="text" class="form-control" name="subject" placeholder="Subject" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <textarea class="form-control" name="message" rows="5" placeholder="Your Message..." required></textarea>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-modern">Send Message</button>
+                        </div>
+                    </form>
+
+                    {% if success %}
+                        <div class="alert alert-success mt-4">
+                            {{ success }}
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="text-white text-center">
+    <div class="container">
+        <h5 class="fw-bold">LaundryHub</h5>
+        <p class="mb-4">Smart. Fast. Reliable.</p>
+        <p>&copy; 2026 LaundryHub. All Rights Reserved.</p>
+    </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Scroll Animation -->
+<script>
+    const faders = document.querySelectorAll('.fade-up');
+
+    window.addEventListener('scroll', () => {
+        faders.forEach(el => {
+            const position = el.getBoundingClientRect().top;
+            const screenHeight = window.innerHeight;
+
+            if(position < screenHeight - 100){
+                el.classList.add('show');
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

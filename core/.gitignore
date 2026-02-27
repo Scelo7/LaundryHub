@@ -1,0 +1,24 @@
+# Python cache files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environment
+mylaundry/
+
+# Django database
+*.sqlite3
+
+# Logs
+*.log
+
+# Django static files (collected static)
+staticfiles/
+
+# Media uploads (if you have)
+media/
+
+# IDE folders
+.vscode/
+.idea/

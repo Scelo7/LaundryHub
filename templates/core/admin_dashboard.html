@@ -1,0 +1,22 @@
+{% extends 'core/base.html' %}
+{% block content %}
+
+<div class="row">
+
+    <div class="col-md-4">
+        <div class="card card-modern p-4">
+            <h5>Total Users</h5>
+            <h2>{{ users.count }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card card-modern p-4">
+            <h5>Total Bookings</h5>
+            <h2>{{ bookings.count }}</h2>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

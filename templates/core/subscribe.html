@@ -1,0 +1,115 @@
+{% extends "core/base.html" %}
+{% block content %}
+
+<div class="container mt-5 fade-in">
+
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <div class="card shadow-lg border-0 rounded-4 p-4 payment-card">
+
+                <h4 class="mb-4 text-center">
+                    Secure Payment
+                </h4>
+
+                <div class="text-center mb-3">
+                    <h2 class="text-success">R60.00</h2>
+                    <small class="text-muted">LaundryHub Premium Subscription</small>
+                </div>
+
+                <form method="POST" id="paymentForm">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label class="form-label">Cardholder Name</label>
+                        <input type="text" class="form-control rounded-3" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Card Number</label>
+                        <input type="text" 
+                               id="cardNumber"
+                               maxlength="19"
+                               class="form-control rounded-3"
+                               placeholder="1234 5678 9012 3456"
+                               required>
+                    </div>
+
+                    <div class="row">
+                        <div class="col">
+                            <label class="form-label">Expiry</label>
+                            <input type="text" 
+                                   maxlength="5"
+                                   placeholder="MM/YY"
+                                   class="form-control rounded-3"
+                                   required>
+                        </div>
+                        <div class="col">
+                            <label class="form-label">CVV</label>
+                            <input type="password" 
+                                   maxlength="3"
+                                   class="form-control rounded-3"
+                                   required>
+                        </div>
+                    </div>
+
+                    <button type="submit" 
+                            class="btn btn-success w-100 mt-4 rounded-pill"
+                            id="payBtn">
+                        Pay R60
+                    </button>
+
+                </form>
+
+                <div id="loading" class="text-center mt-3" style="display:none;">
+                    <div class="spinner-border text-success"></div>
+                    <p class="mt-2">Processing Payment...</p>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<style>
+.payment-card {
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(8px);
+    transition: 0.3s ease;
+}
+
+.payment-card:hover {
+    transform: translateY(-5px);
+}
+</style>
+
+<script>
+const form = document.getElementById("paymentForm");
+const loading = document.getElementById("loading");
+const payBtn = document.getElementById("payBtn");
+
+form.addEventListener("submit", function(e){
+    e.preventDefault();
+
+    payBtn.style.display = "none";
+    loading.style.display = "block";
+
+    setTimeout(function(){
+        form.submit();
+    }, 2000);
+});
+
+
+// Auto format card number
+document.getElementById("cardNumber").addEventListener("input", function(e){
+    let value = e.target.value.replace(/\s+/g, "").replace(/[^0-9]/gi, "");
+    let formatted = value.match(/.{1,4}/g);
+    if (formatted) {
+        e.target.value = formatted.join(" ");
+    }
+});
+</script>
+
+{% endblock %}

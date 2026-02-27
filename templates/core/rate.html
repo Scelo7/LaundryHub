@@ -1,0 +1,30 @@
+{% extends 'core/base.html' %}
+{% block content %}
+
+<div class="card card-modern p-4 col-md-6">
+    <h4>Rate Our Service</h4>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label>Stars (1-5)</label>
+            <select name="stars" class="form-control">
+                <option value="5">5 ⭐</option>
+                <option value="4">4 ⭐</option>
+                <option value="3">3 ⭐</option>
+                <option value="2">2 ⭐</option>
+                <option value="1">1 ⭐</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label>Comment</label>
+            <textarea name="comment" class="form-control"></textarea>
+        </div>
+
+        <button class="btn btn-primary">Submit Rating</button>
+    </form>
+</div>
+
+{% endblock %}

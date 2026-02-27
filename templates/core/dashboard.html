@@ -1,0 +1,61 @@
+{% extends 'core/base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+
+<div class="row">
+
+    <div class="col-md-4">
+        <div class="card card-modern p-4">
+            <h5>Active Bookings</h5>
+            <h2>{{ bookings.count }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card card-modern p-4">
+            <h5>Subscription</h5>
+            {% if user.is_subscribed %}
+                <span class="badge bg-success">Priority Member</span>
+            {% else %}
+                <span class="badge bg-warning text-dark">Normal Member</span>
+
+                <form method="POST" action="{% url 'subscribe' %}">
+                    {% csrf_token %}
+                    <button class="btn btn-success btn-sm mt-2">
+                        Subscribe Now (R160)
+                    </button>
+                </form>
+            {% endif %}
+        </div>
+    </div>
+
+</div>
+
+<hr>
+
+<h5>Current Bookings</h5>
+<table class="table table-bordered">
+    <tr>
+        <th>Slot</th>
+        <th>Status</th>
+        <th>Priority</th>
+    </tr>
+
+    {% for booking in bookings %}
+    <tr>
+        <td>{{ booking.slot.slot_time }}</td>
+        <td>{{ booking.status }}</td>
+        <td>
+            {% if booking.priority %}
+                <span class="badge bg-success">Yes</span>
+            {% else %}
+                <span class="badge bg-secondary">No</span>
+            {% endif %}
+        </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="3">No active bookings</td></tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

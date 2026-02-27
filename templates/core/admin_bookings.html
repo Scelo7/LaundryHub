@@ -1,0 +1,114 @@
+{% extends 'core/base.html' %}
+{% block content %}
+
+<h4 class="mb-4">Manage Booking Slots</h4>
+
+<div class="card card-modern p-4 mb-4">
+
+    <h5>Add New Slot</h5>
+
+    <form method="POST" class="row g-3">
+        {% csrf_token %}
+
+        <div class="col-md-5">
+            <input type="text" name="slot_time" 
+                   class="form-control" 
+                   placeholder="Example: 09:00 AM - 11:00 AM" required>
+        </div>
+
+        <div class="col-md-3">
+            <input type="number" name="capacity" 
+                   class="form-control" 
+                   placeholder="Capacity" required>
+        </div>
+
+        <div class="col-md-3">
+            <button name="add_slot" class="btn btn-success">
+                Add Slot
+            </button>
+        </div>
+    </form>
+</div>
+
+<hr>
+
+<h5>Existing Slots</h5>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Slot Time</th>
+        <th>Capacity</th>
+        <th>Current Bookings</th>
+        <th>Action</th>
+    </tr>
+
+    {% for slot in slots %}
+    <tr>
+        <td>{{ slot.slot_time }}</td>
+        <td>{{ slot.max_capacity }}</td>
+        <td>{{ slot.current_count }}</td>
+        <td>
+            <form method="POST">
+                {% csrf_token %}
+                <button name="delete_slot" 
+                        value="{{ slot.id }}" 
+                        class="btn btn-danger btn-sm">
+                    Delete
+                </button>
+            </form>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="4">No slots created yet</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<hr>
+
+<h4 class="mt-5">Manage User Bookings</h4>
+
+<table class="table table-bordered">
+    <tr>
+        <th>User</th>
+        <th>Slot</th>
+        <th>Status</th>
+        <th>Priority</th>
+        <th>Update</th>
+    </tr>
+
+    {% for booking in bookings %}
+    <tr>
+        <td>{{ booking.user.username }}</td>
+        <td>{{ booking.slot.slot_time }}</td>
+        <td>{{ booking.status }}</td>
+        <td>
+            {% if booking.priority %}
+                <span class="badge bg-success">Yes</span>
+            {% else %}
+                <span class="badge bg-secondary">No</span>
+            {% endif %}
+        </td>
+        <td>
+            <form method="POST">
+                {% csrf_token %}
+                <input type="hidden" name="booking_id" value="{{ booking.id }}">
+
+                <select name="status" class="form-select form-select-sm mb-1">
+                    <option>Pending</option>
+                    <option>Washing</option>
+                    <option>Completed</option>
+                </select>
+
+                <button name="update_status" 
+                        class="btn btn-primary btn-sm">
+                    Update
+                </button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}
