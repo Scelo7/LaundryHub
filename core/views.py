@@ -239,5 +239,14 @@ def admin_booking_history(request):
 
 
 
+from django.contrib.auth.forms import PasswordChangeForm
+
+def change_password(request):
+    form = PasswordChangeForm(request.user)
+    for field in form.fields.values():
+        field.widget.attrs.update({'class': 'form-control'})
+
+
+
 
     
