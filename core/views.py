@@ -176,7 +176,7 @@ def admin_users(request):
 
     return render(request, 'core/admin_users.html', {'users': users})
 
-from django.db.models import Count
+
 
 @login_required
 def admin_bookings(request):
