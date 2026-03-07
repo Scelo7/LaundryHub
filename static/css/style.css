@@ -1,0 +1,153 @@
+
+/* SIGNUP */
+body {
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card {
+    border-radius: 20px;
+    padding: 30px;
+    width: 420px;
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+.btn-modern {
+    border-radius: 30px;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+
+
+/* LOGIN*/
+body {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Arial, sans-serif;
+}
+
+.card {
+    border-radius: 20px;
+    padding: 30px;
+    width: 400px;
+    animation: fadeIn 0.6s ease-in-out;
+    background: #fff;
+}
+
+.btn-modern {
+    border-radius: 30px;
+}
+
+.form-control:focus {
+    box-shadow: 0 0 5px rgba(37, 99, 235, 0.5);
+    border-color: #2563eb;
+}
+
+.toggle-password {
+    cursor: pointer;
+    position: absolute;
+    right: 15px;
+    top: 38px;
+    color: #6c757d;
+}
+
+.position-relative {
+    position: relative;
+}
+
+.error-message {
+    color: red;
+    font-size: 0.875rem;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+
+
+
+
+
+
+/* CHANGE PASSWORD*/
+body {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Arial, sans-serif;
+}
+
+.card {
+    border-radius: 20px;
+    padding: 30px;
+    width: 400px;
+    background: #fff;
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+.btn-modern {
+    border-radius: 30px;
+}
+
+.form-control:focus {
+    box-shadow: 0 0 5px rgba(37, 99, 235, 0.5);
+    border-color: #2563eb;
+}
+
+.toggle-password {
+    cursor: pointer;
+    position: absolute;
+    right: 15px;
+    top: 38px;
+    color: #6c757d;
+}
+
+.position-relative {
+    position: relative;
+}
+
+/* Error message */
+.field-error {
+    color: red;
+    font-size: 0.875rem;
+    margin-top: 5px;
+    display: block;
+    text-align: left;
+}
+
+
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+    100% { transform: translateX(0); }
+}
+
+.shake {
+    animation: shake 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+
+
