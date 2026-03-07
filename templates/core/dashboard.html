@@ -2,26 +2,33 @@
 {% block title %}Dashboard{% endblock %}
 {% block content %}
 
-<div class="row">
+<div class="row g-4">
 
+    <!-- User active Bookings Card -->
     <div class="col-md-4">
-        <div class="card card-modern p-4">
-            <h5>Active Bookings</h5>
-            <h2>{{ bookings.count }}</h2>
+        <div class="card card-modern p-4 shadow-sm border-0">
+            <h5 class="text-muted">Active Bookings</h5>
+            <h2 class="mt-2">{{ bookings.count }}</h2>
         </div>
     </div>
 
+    <!-- User subscription Card -->
     <div class="col-md-4">
-        <div class="card card-modern p-4">
-            <h5>Subscription</h5>
+        <div class="card card-modern p-4 shadow-sm border-0">
+            <h5 class="text-muted">Subscription</h5>
             {% if user.is_subscribed %}
-                <span class="badge bg-success">Priority Member</span>
-            {% else %}
-                <span class="badge bg-warning text-dark">Normal Member</span>
-
-                <form method="POST" action="{% url 'subscribe' %}">
+                <span class="badge bg-success p-2">Priority Member</span>
+                <form method="POST" action="{% url 'toggle_subscription' %}">
                     {% csrf_token %}
-                    <button class="btn btn-success btn-sm mt-2">
+                    <button class="btn btn-danger btn-sm mt-3">
+                        Unsubscribe
+                    </button>
+                </form>
+            {% else %}
+                <span class="badge bg-warning text-dark p-2">Normal Member</span>
+                <form method="POST" action="{% url 'toggle_subscription' %}">
+                    {% csrf_token %}
+                    <button class="btn btn-success btn-sm mt-3">
                         Subscribe Now (R160)
                     </button>
                 </form>
@@ -31,31 +38,44 @@
 
 </div>
 
-<hr>
+<hr class="my-4">
 
-<h5>Current Bookings</h5>
-<table class="table table-bordered">
-    <tr>
-        <th>Slot</th>
-        <th>Status</th>
-        <th>Priority</th>
-    </tr>
-
-    {% for booking in bookings %}
-    <tr>
-        <td>{{ booking.slot.slot_time }}</td>
-        <td>{{ booking.status }}</td>
-        <td>
-            {% if booking.priority %}
-                <span class="badge bg-success">Yes</span>
-            {% else %}
-                <span class="badge bg-secondary">No</span>
-            {% endif %}
-        </td>
-    </tr>
-    {% empty %}
-    <tr><td colspan="3">No active bookings</td></tr>
-    {% endfor %}
+<h5 class="mb-3">Current Bookings</h5>
+<table class="table table-hover table-bordered align-middle">
+    <thead class="table-light">
+        <tr>
+            <th>Slot</th>
+            <th>Status</th>
+            <th>Priority</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for booking in bookings %}
+        <tr>
+            <td>{{ booking.slot.slot_time }}</td>
+            <td>
+                {% if booking.status == "Pending" %}
+                    <span class="badge bg-warning text-dark">{{ booking.status }}</span>
+                {% elif booking.status == "Washing" %}
+                    <span class="badge bg-info text-dark">{{ booking.status }}</span>
+                {% else %}
+                    <span class="badge bg-success">{{ booking.status }}</span>
+                {% endif %}
+            </td>
+            <td>
+                {% if booking.priority %}
+                    <span class="badge bg-success">Yes</span>
+                {% else %}
+                    <span class="badge bg-secondary">No</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="3" class="text-center text-muted">No active bookings</td>
+        </tr>
+        {% endfor %}
+    </tbody>
 </table>
 
 {% endblock %}

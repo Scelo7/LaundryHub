@@ -1,11 +1,12 @@
 from django.shortcuts import render, redirect
 from django.core.mail import send_mail
 from django.conf import settings
-from django.contrib.auth import login, logout
+from django.contrib.auth import authenticate,login, logout
 from django.contrib.auth.hashers import make_password
 from django.db import IntegrityError
 from django.contrib.auth.decorators import login_required
 from django.utils import timezone
+from django.db.models import Count
 from .models import *
 from django.contrib import messages
 
@@ -96,7 +97,7 @@ def bookings(request):
 
 @login_required
 def booking(request):
-    slots = BookingSlot.objects.all()  # shows available slots
+    slots = BookingSlot.objects.all()  
     return render(request, 'core/booking.html', {
         'slots': slots
     })
@@ -117,17 +118,19 @@ def profile(request):
 
     return render(request, 'core/profile.html')
 
-
 @login_required
-def subscribe(request):
+def toggle_subscription(request):
     if request.method == "POST":
-        request.user.is_subscribed = True
-        request.user.subscription_date = timezone.now()
-        request.user.save()
-        return redirect('dashboard')
-
+        # Subscription Toggling
+        user = request.user
+        if user.is_subscribed:
+            user.is_subscribed = False
+            user.subscription_date = None
+        else:
+            user.is_subscribed = True
+            user.subscription_date = timezone.now()
+        user.save()
     return redirect('dashboard')
-
 
 @login_required
 def rate_service(request):
@@ -184,25 +187,18 @@ def admin_bookings(request):
         return redirect('dashboard')
 
     bookings = Booking.objects.all()
-    slots = BookingSlot.objects.annotate(
-        current_count=Count('booking')
-    )
+    slots = BookingSlot.objects.annotate(current_count=Count('booking'))
 
-    # ADD NEW SLOT
     if request.method == "POST":
 
         # Add Slot
         if "add_slot" in request.POST:
             slot_time = request.POST.get('slot_time')
             capacity = request.POST.get('capacity')
-
-            BookingSlot.objects.create(
-                slot_time=slot_time,
-                max_capacity=capacity
-            )
+            BookingSlot.objects.create(slot_time=slot_time, max_capacity=capacity)
             return redirect('admin_bookings')
 
-        # Update Booking Status
+        # Individual booking status update
         if "update_status" in request.POST:
             booking_id = request.POST.get('booking_id')
             status = request.POST.get('status')
@@ -217,11 +213,19 @@ def admin_bookings(request):
             BookingSlot.objects.get(id=slot_id).delete()
             return redirect('admin_bookings')
 
+        # BULK STATUS UPDATE
+        if "update_selected" in request.POST:
+            selected_ids = request.POST.getlist('selected_bookings')
+            new_status = request.POST.get('bulk_status')
+            Booking.objects.filter(id__in=selected_ids).update(status=new_status)
+            return redirect('admin_bookings')
+
     return render(request, 'core/admin_bookings.html', {
         'bookings': bookings,
         'slots': slots
     })
 
+    
 @login_required
 def admin_ratings(request):
     ratings = Rating.objects.all()
@@ -237,6 +241,23 @@ def admin_booking_history(request):
     history = Booking.objects.filter(status='Completed')
     return render(request, 'core/admin_booking_history.html', {'history': history})
 
+
+def custom_login(request):
+    if request.method == "POST":
+        username = request.POST['username']
+        password = request.POST['password']
+
+        user = authenticate(request, username=username, password=password)
+        if user is not None:
+            login(request, user)
+            if user.is_superuser or user.is_staff:
+                return redirect('admin_dashboard')
+            else:
+                return redirect('dashboard')
+        else:
+            messages.error(request, "Invalid username or password.")
+    
+    return render(request, 'core/login.html')
 
 
 

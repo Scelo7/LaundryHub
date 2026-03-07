@@ -8,9 +8,8 @@ urlpatterns = [
     # Authetication
     path('', views.landing, name='landing'),
     path('contact/', views.contact_view, name='contact'),
-
     path('signup/', views.signup, name='signup'),
-    path('login/', auth_views.LoginView.as_view(template_name='core/login.html'), name='login'),
+    path('login/', views.custom_login, name='login'),
     path('logout/', views.logout_view, name='logout'),
 
 
@@ -26,7 +25,7 @@ urlpatterns = [
             success_url='/dashboard/'
         ), 
         name='change_password'),
-    path('subscribe/', views.subscribe, name='subscribe'),
+    path('toggle-subscription/', views.toggle_subscription, name='toggle_subscription'),
     path('rate/', views.rate_service, name='rate_service'),
 
     # Admin
