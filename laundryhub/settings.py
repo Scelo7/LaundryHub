@@ -20,7 +20,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = ''
+SECRET_KEY = 'django-insecure-reul6z_g!_2d83()w+r-s=rf-znv=^bgo(-^r8+%v6skf98^3p'
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -67,6 +67,9 @@ TEMPLATES = [
         },
     },
 ]
+
+
+DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 WSGI_APPLICATION = 'laundryhub.wsgi.application'
 
@@ -130,6 +133,6 @@ EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_USE_TLS = True
 EMAIL_PORT = 587
-EMAIL_HOST_USER = ''    
-EMAIL_HOST_PASSWORD = ''       
+EMAIL_HOST_USER = 'sicelozulu711@gmail.com'    
+EMAIL_HOST_PASSWORD = 'qzpylwzprqpdrops'       
 DEFAULT_FROM_EMAIL = EMAIL_HOST_USER

@@ -13,3 +13,33 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
+// ADMIN DASHBOARD
+
+document.addEventListener("DOMContentLoaded", function () {
+
+const ctx = document.getElementById("bookingChart");
+
+if (ctx) {
+
+const completed = ctx.dataset.completed;
+const pending = ctx.dataset.pending;
+const washing = ctx.dataset.washing;
+
+new Chart(ctx, {
+type: "doughnut",
+data: {
+labels: ["Completed", "Pending", "Washing"],
+datasets: [{
+data: [completed, pending, washing],
+backgroundColor: [
+"#22c55e",
+"#f59e0b",
+"#3b82f6"
+]
+}]
+}
+});
+
+}
+
+});

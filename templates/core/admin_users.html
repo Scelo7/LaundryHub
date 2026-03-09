@@ -16,12 +16,16 @@
         <td>{{ user.username }}</td>
         <td>{{ user.email }}</td>
         <td>
-            {% if user.is_subscribed %}
-                <span class="badge bg-success">Yes</span>
+            {% if user.is_superuser %}
+                Admin
+            {% else %}
+                {% if user.is_subscribed %}
+                    <span class="badge bg-success">Yes</span>
             {% else %}
                 <span class="badge bg-warning text-dark">No</span>
             {% endif %}
-        </td>
+        {% endif %}
+    </td>
         <td>
             {% if not user.is_superuser %}
             <form method="POST" style="display:inline;">

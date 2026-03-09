@@ -157,12 +157,31 @@ def admin_dashboard(request):
 
     users = CustomUser.objects.all()
     bookings = Booking.objects.all()
+    slots = BookingSlot.objects.all()
+    ratings = Rating.objects.all()
 
-    return render(request, 'core/admin_dashboard.html', {
+    # Latest activity
+    recent_bookings = Booking.objects.select_related('user','slot').order_by('-id')[:5]
+    latest_users = CustomUser.objects.order_by('-date_joined')[:5]
+
+    # Booking analytics
+    completed_bookings = Booking.objects.filter(status='Completed').count()
+    pending_bookings = Booking.objects.filter(status='Pending').count()
+    washing_bookings = Booking.objects.filter(status='Washing').count()
+
+    context = {
         'users': users,
-        'bookings': bookings
-    })
+        'bookings': bookings,
+        'slots': slots,
+        'ratings': ratings,
+        'recent_bookings': recent_bookings,
+        'latest_users': latest_users,
+        'completed_bookings': completed_bookings,
+        'pending_bookings': pending_bookings,
+        'washing_bookings': washing_bookings,
+    }
 
+    return render(request, 'core/admin_dashboard.html', context)
 
 @login_required
 def admin_users(request):
