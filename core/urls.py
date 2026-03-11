@@ -10,6 +10,12 @@ urlpatterns = [
     path('contact/', views.contact_view, name='contact'),
     path('signup/', views.signup, name='signup'),
     path('login/', views.custom_login, name='login'),
+     path('change-password/', 
+        auth_views.PasswordChangeView.as_view(
+            template_name='core/change_password.html',
+            success_url='/dashboard/'
+        ), 
+        name='change_password'),
     path('logout/', views.logout_view, name='logout'),
 
 
@@ -19,12 +25,8 @@ urlpatterns = [
     path('bookings/', views.bookings, name='bookings'),
     path('booking-history/', views.booking_history, name='booking_history'),
     path('profile/', views.profile, name='profile'),
-    path('change-password/', 
-        auth_views.PasswordChangeView.as_view(
-            template_name='core/change_password.html',
-            success_url='/dashboard/'
-        ), 
-        name='change_password'),
+   
+    path('subscription/', views.subscription, name='subscription'),
     path('toggle-subscription/', views.toggle_subscription, name='toggle_subscription'),
     path('rate/', views.rate_service, name='rate_service'),
 

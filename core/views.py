@@ -1,10 +1,10 @@
 from django.shortcuts import render, redirect
-from django.core.mail import send_mail
-from django.conf import settings
+from django.contrib.auth.decorators import login_required
 from django.contrib.auth import authenticate,login, logout
 from django.contrib.auth.hashers import make_password
+from django.core.mail import send_mail
+from django.conf import settings
 from django.db import IntegrityError
-from django.contrib.auth.decorators import login_required
 from django.utils import timezone
 from django.db.models import Count
 from .models import *
@@ -28,7 +28,7 @@ def contact_view(request):
         full_message = f"Message from {name} <{email}>:\n\n{message}"
         
         try:
-            # Sending email to my Gmail
+            
             send_mail(
                 subject,
                 full_message,
@@ -110,6 +110,11 @@ def booking_history(request):
 
 
 @login_required
+def subscription(request):
+    return render(request, 'core/subscription.html')
+
+
+@login_required
 def profile(request):
     if request.method == "POST":
         request.user.email = request.POST['email']
@@ -121,16 +126,21 @@ def profile(request):
 @login_required
 def toggle_subscription(request):
     if request.method == "POST":
-        # Subscription Toggling
         user = request.user
-        if user.is_subscribed:
-            user.is_subscribed = False
-            user.subscription_date = None
-        else:
+        if not user.is_subscribed:
+            
             user.is_subscribed = True
             user.subscription_date = timezone.now()
-        user.save()
+            user.save()
+            messages.success(request, "You are now subscribed!")
+        else:
+            
+            user.is_subscribed = False
+            user.subscription_date = None
+            user.save()
+            messages.info(request, "You have unsubscribed.")
     return redirect('dashboard')
+
 
 @login_required
 def rate_service(request):
@@ -160,11 +170,11 @@ def admin_dashboard(request):
     slots = BookingSlot.objects.all()
     ratings = Rating.objects.all()
 
-    # Latest activity
+    
     recent_bookings = Booking.objects.select_related('user','slot').order_by('-id')[:5]
     latest_users = CustomUser.objects.order_by('-date_joined')[:5]
 
-    # Booking analytics
+    
     completed_bookings = Booking.objects.filter(status='Completed').count()
     pending_bookings = Booking.objects.filter(status='Pending').count()
     washing_bookings = Booking.objects.filter(status='Washing').count()
@@ -210,7 +220,7 @@ def admin_bookings(request):
 
     if request.method == "POST":
 
-        # Add Slot
+        
         if "add_slot" in request.POST:
             slot_time = request.POST.get('slot_time')
             capacity = request.POST.get('capacity')
@@ -226,7 +236,7 @@ def admin_bookings(request):
             booking.save()
             return redirect('admin_bookings')
 
-        # Delete Slot
+        
         if "delete_slot" in request.POST:
             slot_id = request.POST.get('delete_slot')
             BookingSlot.objects.get(id=slot_id).delete()
